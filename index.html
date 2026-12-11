@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Myrr Store</title>
+<meta name="claude:search" content="Myrr Store, kedai top up game dalam Bahasa Melayu: Robux, PUBG UC, diamond Mobile Legends dan Free Fire. Pilih pakej, isi ID, hantar order ke WhatsApp. Gaya glass pink dan biru, ada panel admin untuk tukar harga.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+/* Satu rupa terang: kaca cecair atas latar pink-biru bergerak */
+:root{--ink:#24325c;--mute:#5d6a92;--blue:#8cc4ff;--blue2:#3f83e8;--pink:#ff9ccb;--pink2:#e0488f;--white:#fff;--glass:rgba(255,255,255,.46);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#eef5ff;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.price{font-family:'Baloo 2','Trebuchet MS',sans-serif}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(30px);opacity:.75;animation:drift 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:55vmax;height:55vmax;background:var(--blue);top:-20vmax;left:-15vmax}
+.bg i:nth-child(2){width:45vmax;height:45vmax;background:var(--pink);right:-15vmax;top:15vh;animation-duration:21s}
+.bg i:nth-child(3){width:40vmax;height:40vmax;background:#c8b8ff;bottom:-15vmax;left:15vw;animation-duration:25s}
+.bg b{position:absolute;bottom:-60px;width:var(--s);height:var(--s);left:var(--x);border-radius:30%;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.15));border:1px solid #fff;animation:rise var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes drift{to{transform:translate(8vw,10vh) scale(1.15)}}
+@keyframes rise{to{transform:translateY(-115vh) rotate(300deg)}}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding-block:16px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.85);border-radius:28px;box-shadow:inset 0 1px 1px #fff,inset 0 -8px 20px rgba(255,255,255,.35),0 12px 34px rgba(80,110,190,.16)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;border-radius:99px}
+.logo{font:800 20px 'Baloo 2',sans-serif;letter-spacing:.04em}
+button,.btn{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.7);border:1px solid #fff;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+button:hover,.btn:hover{transform:scale(1.05)}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.primary{background:linear-gradient(110deg,#c92f78,#2f6fd6);color:var(--white)}
+.hero{text-align:center;padding:48px 0 30px}
+h1{font-size:clamp(46px,13vw,112px);line-height:.95;margin:0;font-weight:800;background:linear-gradient(100deg,var(--pink2),var(--blue2),var(--pink2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.hero p{color:var(--mute);margin:12px auto 0;max-width:46ch}
+nav{display:flex;gap:6px;padding:6px;border-radius:99px;overflow-x:auto;margin-bottom:18px}
+nav button{flex:1;white-space:nowrap;background:transparent;border-color:transparent}
+nav button[aria-pressed=true]{background:var(--white);box-shadow:0 6px 16px rgba(80,110,190,.22);color:var(--pink2)}
+h2{font-size:22px;margin:22px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{border-radius:24px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--glass);animation:pop .45s ease backwards}
+@keyframes pop{from{transform:translateY(14px) scale(.95)}}
+.item:hover{transform:translateY(-4px)}
+.item span{font-weight:700;line-height:1.3}
+.item .price{font-size:23px;color:var(--blue2);margin-top:auto}
+.item[aria-pressed=true]{background:linear-gradient(145deg,#ffe0ef,#d9ebff);border:2px solid var(--pink2)}
+section.panel{padding:20px;margin-top:26px;scroll-margin-top:12px}
+section.panel h2{margin:0 0 12px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:13px}
+input,textarea{width:100%;font:16px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.82);border:1px solid #c9d9f5;border-radius:14px;padding:11px 13px}
+.sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.7)}
+.err{color:#b3175c;font-weight:700;margin:0;min-height:1em}
+.after{display:flex;gap:8px;flex-wrap:wrap}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border-radius:14px;padding:12px;font:13px/1.5 ui-monospace,monospace;margin:0}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:30px}
+dialog{border:1px solid #fff;border-radius:28px;padding:20px;width:min(560px,calc(100vw - 32px));max-height:85vh;color:var(--ink);background:rgba(245,249,255,.96)}
+dialog::backdrop{background:rgba(70,90,150,.35);backdrop-filter:blur(6px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:6px;margin-bottom:6px}
+.row input{padding:8px 10px;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;border-radius:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i>
+<b style="--s:34px;--x:8%;--d:17s;--w:-3s"></b><b style="--s:20px;--x:27%;--d:13s;--w:-9s"></b><b style="--s:48px;--x:55%;--d:22s;--w:-14s"></b><b style="--s:26px;--x:74%;--d:15s;--w:-1s"></b><b style="--s:40px;--x:90%;--d:19s;--w:-11s"></b></div>
+
+<div class="wrap">
+<header class="glass"><span class="logo">MYRR STORE</span><button id="adminBtn" type="button">Admin</button></header>
+<div class="hero"><h1>MYRR STORE</h1><p>Top up Robux, UC, diamond ML dan Free Fire. Pilih pakej, isi ID, terus order di WhatsApp.</p></div>
+<nav class="glass" id="tabs" aria-label="Pilih game"></nav>
+<div id="list"></div>
+<section class="panel glass" id="orderBox">
+<h2>Order anda</h2>
+<form id="order" novalidate>
+<div class="sum"><span id="sumName">Belum pilih pakej</span><span id="sumPrice">RM0.00</span></div>
+<label>Nama<input id="nama" autocomplete="name"></label>
+<label><span id="idLabel">Username</span><input id="gameid"></label>
+<label>Kuantiti<input id="qty" type="number" min="1" max="99" value="1"></label>
+<label>Nota (pilihan)<textarea id="nota" rows="2"></textarea></label>
+<p class="err" id="err" role="alert"></p>
+<button class="primary" type="submit">Submit Order</button>
+</form>
+<div id="done" hidden>
+<p><b>Tekan "Send" di WhatsApp untuk hantar order.</b> Kalau WhatsApp tak terbuka, tekan butang di bawah atau salin mesej dan hantar ke +60 11-6302 2331.</p>
+<pre id="msg"></pre>
+<div class="after" style="margin-top:10px"><a class="btn primary" id="wa" target="_blank" rel="noopener">Buka WhatsApp</a><button type="button" id="copy">Salin mesej</button></div>
+</div>
+</section>
+<footer>Jangan sekali-kali kongsi password akaun game anda.<br>MYRR STORE ialah penjual bebas, tidak berkaitan dengan Roblox, PUBG Mobile, Mobile Legends atau Free Fire.</footer>
+</div>
+
+<dialog id="dlg">
+<form id="login">
+<h2 style="margin:0">Log masuk admin</h2>
+<label>Username<input id="u" autocomplete="username"></label>
+<label>Password<input id="p" type="password" autocomplete="current-password"></label>
+<p class="err" id="lerr" role="alert"></p>
+<div class="acts"><button class="primary" type="submit">Masuk</button><button type="button" data-close>Tutup</button></div>
+</form>
+<div id="editor" hidden>
+<h2 style="margin:0 0 4px">Tukar harga</h2>
+<p style="margin:0 0 10px;color:var(--mute);font-size:13px">"Simpan" hanya mengubah paparan di peranti ini. Untuk semua pelanggan, muat turun website terkini dan upload semula ke hosting anda (butang ini berfungsi pada website yang dihoskan sendiri).</p>
+<nav id="etabs"></nav>
+<div id="rows"></div>
+<p class="err" id="eerr" role="status"></p>
+<div class="acts"><button type="button" id="add">Tambah pakej</button><button type="button" class="primary" id="save">Simpan</button><button type="button" id="dl">Muat turun website</button><button type="button" id="reset">Harga asal</button><button type="button" data-close>Log keluar</button></div>
+</div>
+</dialog>
+
+<script id="data" type="application/json">null</script>
+<script>
+const SOURCE='<!doctype html>\n'+document.documentElement.outerHTML;
+const WA='601163022331';
+const P=s=>s.split('|').map(x=>{const i=x.lastIndexOf('=');return{n:x.slice(0,i),p:+x.slice(i+1)}});
+const DEFAULT={v:1,games:[
+{k:'Robux',id:'Username Roblox',items:P('80=2.8|100=4|200=7|300=10|400=13|500=16|600=19|700=22|800=25|900=27|1000=31|1100=33|1200=36|1300=40|1400=42|1500=45|1600=48|1700=50|1800=54|1900=56|2000=61|2500=74|3000=88|3500=102|4000=118|4500=131|5000=145').map(x=>({n:x.n+' Robux',p:x.p}))},
+{k:'PUBG UC',id:'ID Player PUBG',items:P('60 UC=4.3|325 UC=22|660 UC=35|1800 UC=105|3850 UC=210|8100 UC=425|Elite Pass LV1-50=23.5|Elite Pass LV1-100=45.5|Elite Pass Plus LV1-100=113|Prime (1 bulan)=3.5|Prime (3 bulan)=12|Prime (6 bulan)=23|Prime (12 bulan)=45.5|Prime Plus (1 bulan)=38.5|Prime Plus (3 bulan)=115.5|Prime Plus (6 bulan)=225|Prime Plus (12 bulan)=470')},
+{k:'Mobile Legends',id:'User ID dan Zone ID',items:P('172 Diamond=11.5|257 Diamond=17|344 Diamond=22.5|429 Diamond=27.5|570 Diamond=42.5|600 Diamond=38.5|706 Diamond=43.5|888 Diamond=60|1220 Diamond=77|1412 Diamond=87|1669 Diamond=102.5|2539 Diamond=150|3688 Diamond=215|4394 Diamond=258|5532 Diamond=323.5|6042 Diamond=413.5|7727 Diamond=453.5|9288 Diamond=540|Weekly Elite Bundle=4.5|Weekly Pass=7|Monthly Epic Bundle=21|Twilight Pass=33.5')},
+{k:'Free Fire',id:'ID Player Free Fire',items:P('25 Diamond=1.3|100 Diamond=4|310 Diamond=12.3|520 Diamond=20.3|1060 Diamond=40.3|2180 Diamond=80.3|5600 Diamond=195.3|11500 Diamond=403|Weekly Lite=1.3|Level Up Package (Level 6)=1.5|Level Up Package (Level 10)=2.9|Level Up Package (Level 25)=3.5|Level Up Package (Level 30)=4')}
+]};
+const $=s=>document.querySelector(s);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const published=JSON.parse($('#data').textContent)||DEFAULT;
+let data=clone(published);
+try{const s=JSON.parse(localStorage.getItem('myrr'));if(s&&s.base===JSON.stringify(published))data=s.data}catch(e){}
+let tab=0,pick=null,etab=0,draft;
+const rm=n=>'RM'+n.toFixed(2);
+const el=(t,props,...kids)=>{const e=Object.assign(document.createElement(t),props);e.append(...kids);return e};
+function tabs(box,cur,go){box.replaceChildren(...data.games.map((g,i)=>{const b=el('button',{type:'button',textContent:g.k,onclick:()=>go(i)});b.setAttribute('aria-pressed',i===cur);return b}))}
+function render(){
+ tabs($('#tabs'),tab,i=>{tab=i;pick=null;$('#gameid').value='';$('#done').hidden=true;render()});
+ const g=data.games[tab];
+ const cards=g.items.map((it,i)=>{const b=el('button',{type:'button',className:'glass item'},el('span',{textContent:it.n}),el('span',{className:'price',textContent:rm(it.p)}));
+  b.style.animationDelay=Math.min(i*25,400)+'ms';b.setAttribute('aria-pressed',pick===it);
+  b.onclick=()=>{pick=it;$('#done').hidden=true;[...b.parentNode.children].forEach(c=>c.setAttribute('aria-pressed',c===b));sum();$('#orderBox').scrollIntoView({behavior:'smooth'})};return b});
+ $('#list').replaceChildren(el('h2',{textContent:'Pakej '+g.k}),el('div',{className:'grid'},...cards));
+ $('#idLabel').textContent=g.id;sum();
+}
+const qty=()=>Math.min(99,Math.max(1,parseInt($('#qty').value)||1));
+function sum(){$('#sumName').textContent=pick?pick.n+' x'+qty():'Belum pilih pakej';$('#sumPrice').textContent=rm(pick?pick.p*qty():0)}
+$('#qty').oninput=sum;
+$('#order').oninput=()=>{$('#done').hidden=true};
+$('#order').onsubmit=e=>{e.preventDefault();
+ const nama=$('#nama').value.trim(),id=$('#gameid').value.trim(),g=data.games[tab];
+ const bad=!pick?'Pilih satu pakej dahulu.':!nama?'Isi nama anda.':!id?'Isi '+g.id+'.':'';
+ $('#err').textContent=bad;if(bad)return;
+ $('#qty').value=qty();
+ const m=['Hai MYRR STORE, saya nak order:','Game: '+g.k,'Pakej: '+pick.n,'Kuantiti: '+qty(),'Jumlah: '+rm(pick.p*qty()),'Nama: '+nama,g.id+': '+id,$('#nota').value.trim()&&'Nota: '+$('#nota').value.trim()].filter(Boolean).join('\n');
+ $('#msg').textContent=m;$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);$('#done').hidden=false;$('#wa').click();
+};
+$('#copy').onclick=()=>{const fail=()=>getSelection().selectAllChildren($('#msg'));try{navigator.clipboard.writeText($('#msg').textContent).then(()=>$('#copy').textContent='Disalin',fail)}catch(e){fail()}};
+
+const dlg=$('#dlg');
+$('#adminBtn').onclick=()=>{$('#login').reset();$('#lerr').textContent='';$('#login').hidden=false;$('#editor').hidden=true;dlg.showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dlg.close());
+$('#login').onsubmit=e=>{e.preventDefault();
+ if($('#u').value.trim()!=='Myrr'||$('#p').value!=='MyrrStore'){$('#lerr').textContent='Username atau password salah.';return}
+ draft=clone(data);etab=tab;$('#login').hidden=true;$('#editor').hidden=false;$('#eerr').textContent='';edit()};
+function edit(){
+ tabs($('#etabs'),etab,i=>{etab=i;edit()});
+ const items=draft.games[etab].items;
+ $('#rows').replaceChildren(...items.map((it,i)=>{
+  const n=el('input',{value:it.n,oninput:()=>it.n=n.value});n.setAttribute('aria-label','Nama pakej');
+  const p=el('input',{type:'number',step:'0.01',min:'0',value:it.p,oninput:()=>it.p=p.value===''?NaN:+p.value});p.setAttribute('aria-label','Harga RM');
+  return el('div',{className:'row'},n,p,el('button',{type:'button',textContent:'Buang',onclick:()=>{items.splice(i,1);edit()}}))}));
+}
+$('#add').onclick=()=>{draft.games[etab].items.push({n:'',p:NaN});edit();$('#rows').lastChild.firstChild.focus()};
+function commit(){
+ if(draft.games.some(g=>g.items.some(i=>!i.n.trim()||!(i.p>0)))){$('#eerr').textContent='Setiap pakej perlu ada nama dan harga lebih daripada 0.';return false}
+ data=clone(draft);pick=null;$('#done').hidden=true;render();
+ try{localStorage.setItem('myrr',JSON.stringify({base:JSON.stringify(published),data}))}catch(e){$('#eerr').textContent='Pelayar ini tidak dapat menyimpan. Perubahan hilang bila page ditutup.';return true}
+ $('#eerr').textContent='Harga disimpan di peranti ini.';return true;
+}
+$('#save').onclick=commit;
+$('#reset').onclick=()=>{draft=clone(published);edit();$('#eerr').textContent='Harga asal dimuatkan. Tekan Simpan untuk guna.'};
+$('#dl').onclick=()=>{if(!commit())return;
+ const json=JSON.stringify(data).replace(/</g,'\\u003c');
+ const html=SOURCE.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+ const a=el('a',{href:URL.createObjectURL(new Blob([html],{type:'text/html'})),download:'index.html'});a.click();
+};
+render();
+</script>
+</body></html>
